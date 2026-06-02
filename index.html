@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonathon Lau — LF Health & Beauty Solutions</title>
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #fdf6ec;
+      --warm1:   #f5e6cc;
+      --warm2:   #e8d5b0;
+      --green1:  #4a7c59;
+      --green2:  #2d5a3d;
+      --brown:   #6b4c2a;
+      --text:    #2c1f0e;
+      --muted:   #7a6550;
+      --white:   #ffffff;
+      --shadow:  0 4px 20px rgba(44,31,14,.12);
+      --radius:  14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253,246,236,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--warm2);
+      padding: .75rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-weight: 700; font-size: 1.05rem;
+      color: var(--green2); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--green1); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--green2) 0%, var(--green1) 60%, #5a8f68 100%);
+      color: var(--white);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .avatar-wrap {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.4);
+      margin: 0 auto 1.5rem;
+      overflow: hidden;
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; margin-bottom: .35rem; }
+    .hero .tagline {
+      font-size: clamp(.95rem, 2.5vw, 1.1rem);
+      opacity: .85; margin-bottom: 1.75rem;
+      max-width: 520px; margin-left: auto; margin-right: auto;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 2rem; }
+    .badge {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px; padding: .3rem .85rem;
+      font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--white); color: var(--green2);
+      font-weight: 700; text-decoration: none;
+      border-radius: 999px; padding: .75rem 2rem;
+      font-size: .95rem; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 4rem 1.5rem; max-width: 900px; margin: 0 auto; }
+    section + section { padding-top: 0; }
+    .section-title {
+      font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+      font-weight: 800; color: var(--green2);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--warm2), transparent);
+    }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--green1);
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--green2); margin-bottom: .5rem; }
+    .card p, .card li { font-size: .9rem; color: var(--muted); }
+    .card ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: .3rem; }
+    .about-lead {
+      font-size: 1.05rem; color: var(--text);
+      margin-bottom: 1.5rem; line-height: 1.8;
+    }
+    .motto {
+      background: linear-gradient(135deg, var(--green2), var(--green1));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      font-size: 1rem;
+    }
+    .motto strong { font-style: normal; display: block; font-size: .8rem; opacity: .7; margin-bottom: .25rem; }
+
+    /* ─── PRODUCTS ─── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(44,31,14,.16); }
+    .product-icon { font-size: 2.4rem; margin-bottom: .75rem; }
+    .product-card h3 { font-size: 1rem; font-weight: 700; color: var(--green2); margin-bottom: .5rem; }
+    .product-card p { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+    .product-tag {
+      display: inline-block; margin-top: .75rem;
+      background: var(--warm1); color: var(--brown);
+      border-radius: 999px; padding: .2rem .7rem;
+      font-size: .75rem; font-weight: 600;
+    }
+
+    /* ─── VALUES ─── */
+    .values-list { display: flex; flex-direction: column; gap: .85rem; }
+    .value-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .value-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: .1rem; }
+    .value-item p { font-size: .9rem; color: var(--muted); }
+    .value-item strong { display: block; color: var(--text); font-size: .95rem; margin-bottom: .15rem; }
+
+    /* ─── GAME ─── */
+    #game-section {
+      background: var(--cream);
+      padding: 4rem 1rem;
+      max-width: 100%;
+    }
+    #game-section .inner { max-width: 700px; margin: 0 auto; }
+    .game-container {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(44,31,14,.15);
+      overflow: hidden;
+    }
+    .game-header {
+      background: linear-gradient(135deg, var(--green2), var(--green1));
+      color: var(--white);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .game-header h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: .25rem; }
+    .game-header p { opacity: .8; font-size: .875rem; }
+    .game-body { padding: 1.5rem; }
+
+    /* stats bar */
+    .stats-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--warm1); border-radius: 10px;
+      padding: .6rem 1rem; margin-bottom: 1.25rem;
+      font-size: .85rem; font-weight: 600; color: var(--brown);
+    }
+    .stat { text-align: center; }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--green2); display: block; }
+
+    /* scrambled word */
+    .word-display {
+      text-align: center; margin-bottom: 1.25rem;
+    }
+    .scrambled {
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      font-weight: 900; letter-spacing: .12em;
+      color: var(--green2);
+      background: var(--warm1);
+      border-radius: 12px;
+      padding: .6rem 1rem;
+      display: inline-block;
+      cursor: default; user-select: none;
+    }
+    .hint-text {
+      margin-top: .6rem;
+      font-size: .875rem; color: var(--muted);
+      min-height: 1.3em;
+    }
+    .category-tag {
+      display: inline-block;
+      background: var(--warm2); color: var(--brown);
+      border-radius: 999px; padding: .2rem .75rem;
+      font-size: .75rem; font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* letter grid for unscramble */
+    .letter-tray {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      justify-content: center; margin-bottom: 1.25rem;
+    }
+    .letter-btn {
+      min-width: 44px; height: 44px;
+      background: var(--warm1);
+      border: 2px solid var(--warm2);
+      border-radius: 8px;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text); cursor: pointer;
+      transition: background .15s, transform .1s, opacity .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .letter-btn:hover:not(:disabled) { background: var(--green1); color: var(--white); transform: translateY(-2px); }
+    .letter-btn:active:not(:disabled) { transform: translateY(0); }
+    .letter-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+    /* answer building area */
+    .answer-display {
+      min-height: 54px;
+      background: var(--cream);
+      border: 2px dashed var(--warm2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: .4rem;
+      padding: .5rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+    .answer-display:empty::after {
+      content: 'Tap letters above to build your answer';
+      color: var(--warm2); font-size: .85rem; font-style: italic;
+    }
+    .answer-letter {
+      min-width: 38px; height: 38px;
+      background: var(--green1); color: var(--white);
+      border-radius: 6px;
+      font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .15s;
+    }
+    .answer-letter:hover { background: var(--brown); }
+
+    /* controls */
+    .game-controls {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      justify-content: center; margin-bottom: 1rem;
+    }
+    .btn {
+      padding: .6rem 1.3rem;
+      border: none; border-radius: 999px;
+      font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: transform .15s, box-shadow .15s;
+      min-height: 44px;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--green1); color: var(--white); }
+    .btn-primary:hover { background: var(--green2); box-shadow: 0 4px 12px rgba(45,90,61,.3); }
+    .btn-secondary { background: var(--warm1); color: var(--brown); }
+    .btn-secondary:hover { background: var(--warm2); }
+    .btn-danger { background: #e74c3c; color: var(--white); }
+    .btn-danger:hover { background: #c0392b; }
+
+    /* feedback */
+    .feedback {
+      min-height: 2em;
+      text-align: center; font-size: 1rem;
+      font-weight: 700; margin-bottom: .75rem;
+      transition: opacity .3s;
+    }
+    .feedback.correct { color: var(--green1); }
+    .feedback.wrong { color: #e74c3c; }
+    .feedback.info { color: var(--brown); }
+
+    /* progress bar */
+    .progress-wrap { background: var(--warm1); border-radius: 999px; height: 8px; margin-bottom: .5rem; }
+    .progress-bar { height: 8px; border-radius: 999px; background: var(--green1); transition: width .4s; }
+
+    /* result screen */
+    .result-screen {
+      display: none; text-align: center; padding: 2rem 1rem;
+    }
+    .result-screen.show { display: block; }
+    .result-score { font-size: 3rem; font-weight: 900; color: var(--green2); }
+    .result-msg { font-size: 1.1rem; color: var(--muted); margin: .5rem 0 1.5rem; }
+    .stars { font-size: 2rem; margin-bottom: 1rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      background: var(--green2); color: rgba(255,255,255,.7);
+      padding: 2rem 1rem;
+      font-size: .85rem;
+    }
+    footer a { color: rgba(255,255,255,.9); text-decoration: none; }
+    footer strong { color: var(--white); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      nav { padding: .6rem 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .8rem; }
+      section { padding: 2.5rem 1rem; }
+      .game-body { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">JL | LF Health</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#game-section">Play</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar-wrap" id="avatarWrap">
+    🌿
+  </div>
+  <h1>Jonathon Lau</h1>
+  <p class="tagline">Founder & Managing Director · LF Health & Beauty Solutions Pte Ltd · Singapore</p>
+  <div class="hero-badges">
+    <span class="badge">🐪 Camel Milk Distributor</span>
+    <span class="badge">💆 Moxibustion Wellness</span>
+    <span class="badge">🎓 PN Nutrition Coach (in progress)</span>
+    <span class="badge">📍 Balestier, Singapore</span>
+  </div>
+  <a class="hero-cta" href="#about">Learn More</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="motto">
+    <strong>Personal Motto</strong>
+    "Never lie. Be transparent. No one is stupid — only stupid people think that others are stupid."
+  </div>
+  <p class="about-lead">
+    I'm Jonathon Lau — entrepreneur, former CHRO, and someone who only sells what he would give to his own family.
+    After 25 years leading people and organisations across L'Oréal, LVMH, Shiseido, and MyMRO across the Asia-Pacific,
+    I founded <strong>LF Health & Beauty Solutions</strong> in August 2025 with one conviction:
+    Singaporeans deserve honest, high-quality health solutions — not clever marketing.
+  </p>
+  <div class="about-grid">
+    <div class="card">
+      <h3>🏢 Corporate Background</h3>
+      <ul>
+        <li>L'Oréal APAC — 11 years senior HR</li>
+        <li>LVMH / Moët Hennessy Diageo</li>
+        <li>Shiseido — regional HR leadership</li>
+        <li>MyMRO — CHRO + Acting COO</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🌱 Current Mission</h3>
+      <ul>
+        <li>Exclusive SG distributor — Wangyuan Camel Milk</li>
+        <li>PN Precision Nutrition Certification</li>
+        <li>TikTok Shop + Balestier retail store</li>
+        <li>10,000 Singaporeans served by 2028</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🗣️ Languages</h3>
+      <ul>
+        <li>English</li>
+        <li>Mandarin</li>
+        <li>Cantonese</li>
+        <li>Hokkien</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎯 My Approach</h3>
+      <ul>
+        <li>Trust first — sales follow</li>
+        <li>Education over promotion</li>
+        <li>Only sell what I believe in</li>
+        <li>Conscience over commerce</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <h2 class="section-title">Our Products</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">🐪</div>
+      <h3>Wangyuan Altai Bactrian Camel Milk</h3>
+      <p>
+        Sourced from the pristine Altai region of Xinjiang, China. Available in powder and pasteurised formats.
+        Rich in insulin-like proteins that may support glucose metabolism — with superior bioavailability
+        compared to standard supplements.
+      </p>
+      <span class="product-tag">Internal Solution · Exclusive SG Rights</span>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔥</div>
+      <h3>Keepfit Smart Heat Moxibustion Massager</h3>
+      <p>
+        Combines traditional moxibustion heat therapy with modern massage technology.
+        Supports meridian fluidity and joint health — the perfect external complement
+        to camel milk's internal metabolic benefits.
+      </p>
+      <span class="product-tag">External Solution · Holistic Wellness</span>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🌿</div>
+      <h3>Complementary Nutrition & Supplements</h3>
+      <p>
+        A curated selection of nutrition and supplement products — each personally vetted by Jonathon
+        before distribution. Every product must pass one test: would I give this to my own family?
+      </p>
+      <span class="product-tag">Curated · Quality-First</span>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <h2 class="section-title">My Values</h2>
+  <div class="values-list">
+    <div class="value-item">
+      <div class="value-icon">🔍</div>
+      <div>
+        <strong>Radical Transparency</strong>
+        <p>I tell customers when a product isn't right for them. Building trust matters more than closing a sale.</p>
+      </div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">🎓</div>
+      <div>
+        <strong>Education First</strong>
+        <p>I share knowledge so customers can make informed choices — not so I can persuade them to buy.</p>
+      </div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">🤝</div>
+      <div>
+        <strong>Conscience Over Commerce</strong>
+        <p>I test every product myself before distributing it. I won't sell what I don't believe in.</p>
+      </div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">📊</div>
+      <div>
+        <strong>Evidence-Based Claims</strong>
+        <p>Every health claim I make is substantiated. I will never sensationalise a benefit or invent a fact.</p>
+      </div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">🌏</div>
+      <div>
+        <strong>Community Impact</strong>
+        <p>The mission is clear: serve 10,000 Singaporeans with quality health solutions by 2028.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME SECTION -->
+<div id="game-section">
+  <div class="inner">
+    <h2 class="section-title" style="max-width:700px;margin:0 auto 1.25rem;">Health &amp; Wellness Word Game</h2>
+    <div class="game-container">
+      <div class="game-header">
+        <h2>🌿 Unscramble the Health Word</h2>
+        <p>Test your health &amp; wellness vocabulary — 10 rounds</p>
+      </div>
+
+      <!-- GAME BODY -->
+      <div class="game-body" id="gameBody">
+        <div class="stats-bar">
+          <div class="stat"><span class="stat-val" id="statScore">0</span>Score</div>
+          <div class="stat"><span class="stat-val" id="statQ">1</span>Question</div>
+          <div class="stat"><span class="stat-val" id="statLeft">3</span>Lives</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar" style="width:10%"></div>
+        </div>
+
+        <div class="word-display">
+          <div id="categoryTag" class="category-tag">Category</div><br>
+          <span class="scrambled" id="scrambledWord">SCRAMBLE</span>
+          <p class="hint-text" id="hintText">Hint will appear here</p>
+        </div>
+
+        <!-- Letter tray (source) -->
+        <div class="letter-tray" id="letterTray"></div>
+
+        <!-- Answer area -->
+        <div class="answer-display" id="answerDisplay" title="Click a letter to remove it"></div>
+
+        <!-- Feedback -->
+        <div class="feedback" id="feedbackMsg"></div>
+
+        <!-- Controls -->
+        <div class="game-controls">
+          <button class="btn btn-primary" id="btnCheck" onclick="checkAnswer()">✅ Check</button>
+          <button class="btn btn-secondary" id="btnShuffle" onclick="shuffleTray()">🔀 Shuffle</button>
+          <button class="btn btn-secondary" id="btnHint" onclick="showHint()">💡 Hint</button>
+          <button class="btn btn-danger" id="btnSkip" onclick="skipWord()">⏭ Skip</button>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div class="result-screen" id="resultScreen">
+        <div class="stars" id="resultStars"></div>
+        <div class="result-score" id="resultScore"></div>
+        <p class="result-msg" id="resultMsg"></p>
+        <button class="btn btn-primary" onclick="restartGame()" style="font-size:1rem;padding:.75rem 2rem;">🔄 Play Again</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>LF Health & Beauty Solutions Pte Ltd</strong></p>
+  <p style="margin-top:.4rem;">Balestier, Singapore · <a href="#">TikTok Shop</a> · <a href="#">Website</a></p>
+  <p style="margin-top:.75rem; font-size:.8rem; opacity:.6;">© 2026 Jonathon Lau. Built with transparency &amp; purpose.</p>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+//  WORD DATA
+// ─────────────────────────────────────────────
+const WORDS = [
+  { word: "METABOLISM", hint: "The process by which your body converts food into energy", category: "Nutrition Science" },
+  { word: "BIOAVAILABILITY", hint: "How well your body can absorb and use a nutrient", category: "Nutrition Science" },
+  { word: "INSULIN", hint: "A hormone that regulates blood glucose levels", category: "Glucose Health" },
+  { word: "MOXIBUSTION", hint: "Traditional heat therapy using burning moxa — one of Jonathon's products", category: "TCM Wellness" },
+  { word: "MERIDIAN", hint: "Energy pathways in Traditional Chinese Medicine", category: "TCM Wellness" },
+  { word: "GLUCOSE", hint: "The primary sugar found in blood", category: "Glucose Health" },
+  { word: "NUTRITION", hint: "The science of how food nourishes the body", category: "Nutrition Science" },
+  { word: "PROBIOTICS", hint: "Beneficial live bacteria that support gut health", category: "Gut Health" },
+  { word: "WELLNESS", hint: "The active pursuit of activities supporting a healthy life", category: "Holistic Health" },
+  { word: "ANTIOXIDANT", hint: "A compound that helps protect cells from damage", category: "Nutrition Science" },
+  { word: "HYDRATION", hint: "Maintaining adequate fluid levels in the body", category: "Holistic Health" },
+  { word: "PROTEIN", hint: "Essential macronutrient that builds and repairs tissue", category: "Nutrition Science" },
+  { word: "CAMEL", hint: "The source animal for Jonathon's flagship product 🐪", category: "LF Health Products" },
+  { word: "COLLAGEN", hint: "A structural protein important for skin, joints, and bones", category: "Holistic Health" },
+  { word: "IMMUNITY", hint: "The body's defence system against disease", category: "Holistic Health" },
+  { word: "INFLAMMATION", hint: "The body's response to injury or infection", category: "Health Science" },
+  { word: "SUPPLEMENT", hint: "A product taken to add nutrients to the diet", category: "Nutrition Science" },
+  { word: "MINDFULNESS", hint: "The practice of focusing attention on the present moment", category: "Mental Wellness" },
+  { word: "CIRCADIAN", hint: "Relating to the 24-hour biological cycle", category: "Health Science" },
+  { word: "DETOXIFICATION", hint: "The process of removing harmful substances from the body", category: "Health Science" }
+];
+
+// ─────────────────────────────────────────────
+//  GAME STATE
+// ─────────────────────────────────────────────
+const TOTAL_ROUNDS = 10;
+let state = {};
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function scrambleWord(word) {
+  const letters = word.split('');
+  let scrambled;
+  let attempts = 0;
+  do {
+    scrambled = shuffleArray([...letters]).join('');
+    attempts++;
+  } while (scrambled === word && attempts < 20);
+  return scrambled;
+}
+
+function pickRoundWords() {
+  const pool = shuffleArray([...WORDS]);
+  return pool.slice(0, TOTAL_ROUNDS);
+}
+
+function initRound() {
+  const entry = state.roundWords[state.currentRound];
+  const scrambled = scrambleWord(entry.word);
+  state.currentWord = entry.word;
+  state.scrambledLetters = scrambled.split('').map((ch, i) => ({ ch, id: i, used: false }));
+  state.answerLetters = [];
+  state.hintUsed = false;
+
+  document.getElementById('categoryTag').textContent = entry.category;
+  document.getElementById('scrambledWord').textContent = scrambled;
+  document.getElementById('hintText').textContent = '';
+  setFeedback('', '');
+  renderTray();
+  renderAnswer();
+  updateStats();
+}
+
+function renderTray() {
+  const tray = document.getElementById('letterTray');
+  tray.innerHTML = '';
+  state.scrambledLetters.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'letter-btn';
+    btn.textContent = item.ch;
+    btn.dataset.id = item.id;
+    btn.disabled = item.used;
+    btn.addEventListener('click', () => pickLetter(item.id));
+    tray.appendChild(btn);
+  });
+}
+
+function renderAnswer() {
+  const area = document.getElementById('answerDisplay');
+  area.innerHTML = '';
+  state.answerLetters.forEach((item, idx) => {
+    const span = document.createElement('div');
+    span.className = 'answer-letter';
+    span.textContent = item.ch;
+    span.title = 'Click to remove';
+    span.addEventListener('click', () => returnLetter(idx));
+    area.appendChild(span);
+  });
+}
+
+function pickLetter(id) {
+  const item = state.scrambledLetters.find(x => x.id === id);
+  if (!item || item.used) return;
+  item.used = true;
+  state.answerLetters.push({ ch: item.ch, srcId: id });
+  renderTray();
+  renderAnswer();
+}
+
+function returnLetter(idx) {
+  const item = state.answerLetters.splice(idx, 1)[0];
+  const src = state.scrambledLetters.find(x => x.id === item.srcId);
+  if (src) src.used = false;
+  renderTray();
+  renderAnswer();
+}
+
+function shuffleTray() {
+  // Only shuffle unused letters
+  const unused = state.scrambledLetters.filter(x => !x.used);
+  const used = state.scrambledLetters.filter(x => x.used);
+  shuffleArray(unused);
+  // Rebuild array maintaining used positions by id
+  state.scrambledLetters = [...unused, ...used].sort((a, b) => {
+    // Keep relative order of used letters, put unused first
+    if (!a.used && b.used) return -1;
+    if (a.used && !b.used) return 1;
+    return 0;
+  });
+  // Actually just reshuffle ALL and preserve used state
+  shuffleArray(state.scrambledLetters);
+  renderTray();
+}
+
+function showHint() {
+  if (state.hintUsed) return;
+  const entry = state.roundWords[state.currentRound];
+  document.getElementById('hintText').textContent = '💡 ' + entry.hint;
+  state.hintUsed = true;
+  setFeedback('Hint used — no bonus this round', 'info');
+}
+
+function setFeedback(msg, type) {
+  const el = document.getElementById('feedbackMsg');
+  el.textContent = msg;
+  el.className = 'feedback ' + type;
+}
+
+function updateStats() {
+  document.getElementById('statScore').textContent = state.score;
+  document.getElementById('statQ').textContent = state.currentRound + 1;
+  document.getElementById('statLeft').textContent = state.lives;
+  const pct = ((state.currentRound) / TOTAL_ROUNDS) * 100;
+  document.getElementById('progressBar').style.width = Math.max(pct, 3) + '%';
+}
+
+function checkAnswer() {
+  const answer = state.answerLetters.map(x => x.ch).join('');
+  if (!answer) {
+    setFeedback('Build your answer first!', 'info');
+    return;
+  }
+  if (answer === state.currentWord) {
+    const bonus = state.hintUsed ? 0 : 2;
+    const points = 10 + bonus;
+    state.score += points;
+    setFeedback(`✅ Correct! +${points} points${bonus > 0 ? ' (bonus for no hint!)' : ''}`, 'correct');
+    advanceRound(800);
+  } else {
+    state.lives--;
+    updateStats();
+    setFeedback(`❌ Not quite. Try again! (${state.lives} lives left)`, 'wrong');
+    if (state.lives <= 0) {
+      setFeedback(`💀 Out of lives! The answer was: ${state.currentWord}`, 'wrong');
+      advanceRound(1400);
+    }
+  }
+}
+
+function skipWord() {
+  state.lives = Math.max(0, state.lives - 1);
+  setFeedback(`⏭ Skipped. The word was: ${state.currentWord}`, 'info');
+  updateStats();
+  advanceRound(1200);
+}
+
+function advanceRound(delay) {
+  disableControls(true);
+  setTimeout(() => {
+    state.currentRound++;
+    state.lives = 3; // reset lives per round
+    if (state.currentRound >= TOTAL_ROUNDS) {
+      showResult();
+    } else {
+      disableControls(false);
+      initRound();
+    }
+  }, delay);
+}
+
+function disableControls(disable) {
+  ['btnCheck','btnShuffle','btnHint','btnSkip'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = disable;
+  });
+}
+
+function showResult() {
+  document.getElementById('gameBody').style.display = 'none';
+  const rs = document.getElementById('resultScreen');
+  rs.classList.add('show');
+  const pct = (state.score / (TOTAL_ROUNDS * 12)) * 100;
+  let stars = '⭐';
+  let msg = 'Keep learning — every expert started as a beginner!';
+  if (pct >= 80) { stars = '⭐⭐⭐'; msg = 'Excellent! You know your health & wellness! 🌿'; }
+  else if (pct >= 50) { stars = '⭐⭐'; msg = 'Good effort! You\'re building solid health knowledge.'; }
+  document.getElementById('resultStars').textContent = stars;
+  document.getElementById('resultScore').textContent = `${state.score} pts`;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('progressBar').style.width = '100%';
+}
+
+function restartGame() {
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('gameBody').style.display = 'block';
+  disableControls(false);
+  startGame();
+}
+
+function startGame() {
+  state = {
+    score: 0,
+    currentRound: 0,
+    lives: 3,
+    roundWords: pickRoundWords(),
+    currentWord: '',
+    scrambledLetters: [],
+    answerLetters: [],
+    hintUsed: false
+  };
+  initRound();
+}
+
+// ─── Profile image loader ───
+function tryLoadAvatar() {
+  const candidates = ['profile.jpg','profile.jpeg','profile.png','jonathon.jpg','jonathon.jpeg','jonathon.png','photo.jpg','photo.jpeg','photo.png','me.jpg','me.jpeg'];
+  const wrap = document.getElementById('avatarWrap');
+  let idx = 0;
+  function tryNext() {
+    if (idx >= candidates.length) return; // keep emoji placeholder
+    const img = new Image();
+    img.onload = () => {
+      wrap.innerHTML = '';
+      wrap.appendChild(img);
+    };
+    img.onerror = () => { idx++; tryNext(); };
+    img.src = candidates[idx];
+  }
+  tryNext();
+}
+
+// ─── Boot ───
+document.addEventListener('DOMContentLoaded', () => {
+  tryLoadAvatar();
+  startGame();
+});
+</script>
+</body>
+</html>
